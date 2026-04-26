@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equibase Race Charts</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div id="sidebar-header">
+      <h1>🏇 Race Charts</h1>
+      <div id="filter-row">
+        <select id="year-select" title="Year"></select>
+        <select id="month-select" title="Month">
+          <option value="">All months</option>
+          <option value="1">Jan</option><option value="2">Feb</option>
+          <option value="3">Mar</option><option value="4">Apr</option>
+          <option value="5">May</option><option value="6">Jun</option>
+          <option value="7">Jul</option><option value="8">Aug</option>
+          <option value="9">Sep</option><option value="10">Oct</option>
+          <option value="11">Nov</option><option value="12">Dec</option>
+        </select>
+      </div>
+      <input id="track-search" type="search" placeholder="Filter tracks…">
+    </div>
+    <div id="days-list"></div>
+  </aside>
+
+  <main id="main">
+    <div id="race-nav" class="hidden">
+      <div id="race-nav-info"></div>
+      <div id="race-tabs"></div>
+    </div>
+    <div id="chart-area">
+      <div id="welcome">
+        <p>Select a race day from the sidebar to view charts.</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="replay-modal" class="hidden">
+  <div id="replay-backdrop"></div>
+  <div id="replay-panel">
+    <div id="replay-header">
+      <span id="replay-title"></span>
+      <button id="replay-close">✕</button>
+    </div>
+    <canvas id="replay-canvas" width="900" height="480"></canvas>
+    <div id="replay-controls">
+      <button id="btn-play">▶ Play</button>
+      <input id="replay-scrubber" type="range" min="0" max="100" value="0" step="1">
+      <span id="replay-call-label">Start</span>
+    </div>
+    <div id="replay-legend"></div>
+  </div>
+</div>
+
+<script src="replay.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
