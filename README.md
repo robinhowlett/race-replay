@@ -229,6 +229,24 @@ Below the probability chart, a card for each starter shows:
 
 ---
 
+## iRacing data (optional)
+
+`scripts/iracing-fetch.js` is a standalone script — unrelated to the horse racing app above — that authenticates to the [iRacing Data API](https://members-ng.iracing.com/data) and dumps your recent race results, lap data, and member/career stats to local JSON files under `data/iracing/` (gitignored). It does not write to the `handycapper` database or touch the UI.
+
+```bash
+cp .env.example .env   # if you haven't already
+```
+
+Set `IRACING_EMAIL` and `IRACING_PASSWORD` in `.env` (your iRacing member login), then run:
+
+```bash
+npm run iracing:fetch
+```
+
+This fetches, in order: member info, your most recent races (`IRACING_RECENT_RACE_LIMIT`, default 10), career/yearly stats, iRating and license (Safety Rating) history per category, and results + lap-by-lap data for each recent race. Note the Data API only exposes results/laps/stats — not raw car telemetry (`.ibt` files), which iRacing only writes locally during a session.
+
+---
+
 ## Tech stack
 
 | Layer | Technology |

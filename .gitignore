@@ -1,6 +1,7 @@
 node_modules/
 .env
 *.log
+data/iracing/
 docs/screenshots/*.webm
 docs/screenshots/race-replay-demo.gif
 docs/screenshots/replay-demo.gif
