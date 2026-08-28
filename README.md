@@ -243,6 +243,8 @@ Set `IRACING_EMAIL` and `IRACING_PASSWORD` in `.env` (your iRacing member login)
 npm run iracing:fetch
 ```
 
+To avoid storing your password in `.env`, use the [1Password CLI](https://developer.1password.com/docs/cli/) instead: install `op`, run `op signin`, and set `IRACING_EMAIL_OP_REF`/`IRACING_PASSWORD_OP_REF` in `.env` to `op://vault/item/field` references (see `.env.example`) instead of `IRACING_EMAIL`/`IRACING_PASSWORD`. The script shells out to `op read` at runtime to resolve them.
+
 This fetches, in order: member info, your most recent races (`IRACING_RECENT_RACE_LIMIT`, default 10), career/yearly stats, iRating and license (Safety Rating) history per category, and results + lap-by-lap data for each recent race. Note the Data API only exposes results/laps/stats — not raw car telemetry (`.ibt` files), which iRacing only writes locally during a session.
 
 ---

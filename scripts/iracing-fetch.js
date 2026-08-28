@@ -2,6 +2,7 @@
 // JSON for recent races, lap data, and member/career stats to data/iracing/.
 // Not wired into the app — run manually with `npm run iracing:fetch`.
 import { createHash } from 'crypto';
+import { execFileSync } from 'child_process';
 import { writeFile, mkdir } from 'fs/promises';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
@@ -22,6 +23,23 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function hashPassword(password, email) {
   return createHash('sha256').update(password + email.toLowerCase()).digest('base64');
+}
+
+// Resolves a credential from a 1Password reference (op://vault/item/field) if
+// the *_OP_REF env var is set, shelling out to the `op` CLI; falls back to
+// the plain env var otherwise.
+function resolveCredential(directEnvVar, refEnvVar) {
+  const ref = process.env[refEnvVar];
+  if (!ref) return process.env[directEnvVar];
+
+  try {
+    return execFileSync('op', ['read', ref], { encoding: 'utf8' }).trim();
+  } catch (err) {
+    throw new Error(
+      `Failed to resolve ${refEnvVar}=${ref} via the 1Password CLI: ${err.message}\n` +
+      'Make sure `op` is installed and you are signed in (`op signin`).'
+    );
+  }
 }
 
 async function login(email, password) {
@@ -65,10 +83,13 @@ async function save(relPath, data) {
 }
 
 async function main() {
-  const email = process.env.IRACING_EMAIL;
-  const password = process.env.IRACING_PASSWORD;
+  const email = resolveCredential('IRACING_EMAIL', 'IRACING_EMAIL_OP_REF');
+  const password = resolveCredential('IRACING_PASSWORD', 'IRACING_PASSWORD_OP_REF');
   if (!email || !password) {
-    console.error('Set IRACING_EMAIL and IRACING_PASSWORD (env vars or .env) before running this script.');
+    console.error(
+      'Set IRACING_EMAIL/IRACING_PASSWORD (or IRACING_EMAIL_OP_REF/IRACING_PASSWORD_OP_REF ' +
+      'for 1Password CLI references) as env vars or in .env before running this script.'
+    );
     process.exit(1);
   }
 
